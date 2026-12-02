@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+
+    <bean id="studentRepository" class="org.example.repository.StudentRepository">
+    </bean>
+
+    <bean id="studentService" class="org.example.service.StudentService">
+        <constructor-arg ref="studentRepository"/>
+    </bean>
+
+    <bean id="studentController" class="org.example.controller.StudentController">
+        <constructor-arg ref="studentService"/>
+    </bean>
+
+</beans>
